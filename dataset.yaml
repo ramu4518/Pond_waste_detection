@@ -1,0 +1,6 @@
+train: dataset/train/images
+val: dataset/valid/images
+test: dataset/test/images
+
+nc: 6
+names: ['aluminium can', 'plastic', 'plastic bag', 'plastic bottle', 'plastic container', 'plastic packaging']

@@ -1,0 +1,47 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Training outputs and downloaded/exported model weights
+runs/
+scripts/runs/
+*.pt
+*.onnx
+*.pth
+
+# Datasets
+# Uncomment these if your dataset is too large for GitHub
+# dataset/
+# fresh_dataset/
+
+# Local footage
+test_videos/
+
+# Detection logs
+detections_log.csv
+camera_detections_log.csv
+both_models_detections.csv
+
+# Generated detection images/results
+outputs/classical_detections/
+outputs/dense_waste/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

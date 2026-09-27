@@ -1,0 +1,12 @@
+# Runs anywhere (no internet needed) -- classical detector, synthetic data, analysis
+opencv-python>=4.8
+numpy>=1.24
+matplotlib>=3.7
+
+# Needed only for the production deep-learning path (train_yolo.py / detect_yolo.py)
+# Requires internet access to download pretrained weights on first run.
+ultralytics>=8.2
+pyyaml>=6.0
+
+# Needed for the experimental waste-type classifier
+scikit-learn>=1.3

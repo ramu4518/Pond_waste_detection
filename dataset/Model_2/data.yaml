@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 4
+names: ['Branch', 'Floating', 'Grass', 'Leaf']
+
+roboflow:
+  workspace: ramakrishnan-a
+  project: floating-weonu-uyndr
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/ramakrishnan-a/floating-weonu-uyndr/dataset/1
