@@ -24,7 +24,7 @@ Use Python 3.10 or newer. From the repository root, create and activate a virtua
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+py -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
+py -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
@@ -44,14 +44,14 @@ Ultralytics may download pretrained weights the first time you train. Training i
 Train on the six-class dataset:
 
 ```bash
-python scripts/train_yolo.py --data dataset.yaml --epochs 100 --device cpu
+py scripts/train_yolo.py --data dataset.yaml --epochs 100 --device cpu
 ```
 
-The trained checkpoint is normally written to `runs/pond_waste/exp1/weights/best.pt`. Run inference on a video, webcam (`0`), or camera stream:
+The current main (first) model checkpoint is at `scripts/runs/detect/runs/pond_waste/exp1-2/weights/best.pt`. Run inference from the project root on a video, webcam (`0`), or camera stream:
 
 ```bash
-python scripts/detect_yolo.py --source test_videos/your_video.mp4 --weights runs/pond_waste/exp1/weights/best.pt
-python scripts/detect_yolo.py --source 0 --weights runs/pond_waste/exp1/weights/best.pt
+py scripts/detect_yolo.py --source test_videos/your_video.mp4 --weights scripts/runs/detect/runs/pond_waste/exp1-2/weights/best.pt
+py scripts/detect_yolo.py --source 0 --weights scripts/runs/detect/runs/pond_waste/exp1-2/weights/best.pt
 ```
 
 Press `q` to close the preview. Confirmed detections are logged to `detections_log.csv`. Replace the example video path with a video you have locally; sample videos and model checkpoints are intentionally excluded from GitHub by `.gitignore`.
@@ -61,13 +61,13 @@ Press `q` to close the preview. Confirmed detections are logged to `detections_l
 The alternate dataset and its four classes are under `dataset/Model_2/`:
 
 ```bash
-python scripts/train_model_2.py --data dataset/Model_2/data.yaml --epochs 100 --device cpu
+py scripts/train_model_2.py --data dataset/Model_2/data.yaml --epochs 100 --device cpu
 ```
 
-Its checkpoint is normally written to `runs/model_2/model2/weights/best.pt`. To compare the six-class and four-class models on the same source, supply both checkpoints:
+The current Model 2 checkpoint is at `runs/model_2/model2-5/weights/best.pt`. To compare both models on the same source, run this from the project root. The main-model checkpoint uses the script's default; the command supplies the Model 2 checkpoint:
 
-```bash
-python scripts/detect_both_models.py --source test_videos/your_video.mp4 --original-weights runs/pond_waste/exp1/weights/best.pt --model-2-weights runs/model_2/model2/weights/best.pt
+```powershell
+py scripts\detect_both_models.py --source "test_videos\test_1.mp4" --model-2-weights "runs\model_2\model2-5\weights\best.pt"
 ```
 
 ## More detail
