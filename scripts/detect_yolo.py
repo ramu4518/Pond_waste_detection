@@ -27,10 +27,14 @@ USAGE:
 import argparse
 import csv
 import time
-from collections import defaultdict, deque
 
 import cv2
 import numpy as np
+
+if __package__:
+    from .temporal_confirmation import TemporalConfirmer
+else:
+    from temporal_confirmation import TemporalConfirmer
 
 
 def load_roi_mask(path, frame_shape):
@@ -43,28 +47,6 @@ def load_roi_mask(path, frame_shape):
     mask = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
     mask = cv2.resize(mask, (frame_shape[1], frame_shape[0]))
     return mask > 127
-
-
-class TemporalConfirmer:
-    """
-    Requires a tracked object to appear in >= min_hits of the last
-    window frames before it's counted as a confirmed detection. Cuts
-    false alarms from a single frame of glare or a wave crest.
-    """
-    def __init__(self, window=8, min_hits=4):
-        self.window = window
-        self.min_hits = min_hits
-        self.history = defaultdict(lambda: deque(maxlen=window))
-        self.confirmed = set()
-
-    def update(self, track_id, present=True):
-        self.history[track_id].append(present)
-        hits = sum(self.history[track_id])
-        newly_confirmed = False
-        if hits >= self.min_hits and track_id not in self.confirmed:
-            self.confirmed.add(track_id)
-            newly_confirmed = True
-        return newly_confirmed
 
 
 def run(source, weights, roi_path=None, conf=0.35, iou=0.45,

@@ -1,0 +1,14 @@
+path: .
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 5
+names: ['bottle', 'can', 'carton', 'paper', 'plastic']
+
+roboflow:
+  workspace: garbagedetection-gqqya
+  project: floating-waste
+  version: 10
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/garbagedetection-gqqya/floating-waste/dataset/10

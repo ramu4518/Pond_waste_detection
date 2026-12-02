@@ -2,6 +2,10 @@
 .venv/
 venv/
 
+# Node dependencies
+node_modules/
+dashboard/frontend/dist/
+
 # Python cache
 __pycache__/
 *.py[cod]
@@ -31,6 +35,10 @@ test_videos/
 detections_log.csv
 camera_detections_log.csv
 both_models_detections.csv
+model_4_detections_log.csv
+
+# Dashboard runtime data
+dashboard/backend/data/
 
 # Generated detection images/results
 outputs/classical_detections/
